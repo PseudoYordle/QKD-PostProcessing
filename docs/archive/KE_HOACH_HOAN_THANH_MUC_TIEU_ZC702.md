@@ -1,18 +1,20 @@
+> **Lưu trữ (25/11/2026).** Nội dung đã được tổng hợp vào `docs/KET_QUA.md và kế hoạch hiện hành`. Giữ nguyên để truy vết; số liệu ở đây có thể đã cũ hoặc là mô hình, xem [docs/KET_QUA.md](../KET_QUA.md).
+
 # Chuẩn bị hoàn thành mục tiêu IR Blind Reconciliation trên ZC702
 
-Ngày cập nhật: 26/10/2026. Phạm vi đã thống nhất: **Alice mô phỏng trên PC; đầu vào hiện có là CSV BB84 mô phỏng**. Tài liệu gốc: [Lõi IR Blind Reconciliation (Copy).md](README.md).
+Ngày cập nhật: 26/10/2026. Phạm vi đã thống nhất: **Alice mô phỏng trên PC; đầu vào hiện có là CSV BB84 mô phỏng**. Tài liệu gốc: [Lõi IR Blind Reconciliation (Copy).md](../../README.md).
 
 ## 1. Kết quả mới đã hoàn thành
 
 ### Cập nhật phiên thực thi tiếp theo
 
-- **Đã đo pha trên board, 27/10:** [36 ca UART/PS/PL](reports/zc702_profiling_20261027/REPORT.md), 288 snapshot và 1.908 dòng phase. Profiler dùng PMU Cortex-A9 và global timer, đối chiếu counter PL riêng cho IR; KEY/PA đều khớp. [PA lớn](reports/zc702_key_stream_20261027T020445Z/PROFILE_REPORT.md) đo 103 pass/1.213.835 →104.768 bit: PA calls 342,276 ms, finalize/wipe 42,179 ms. P06/PUB05 vẫn PARTIAL vì chưa đo arrival/crossover, pure RTL PA và multi-context production phases.
-- **Gate xác minh dùng chung đã chạy trên board, 27/10:** [42 kiểm tra và replay TX/RX](reports/zc702_verification_budget_20261027T014110Z/REPORT.md), op20/op60 cùng cap, tag sai tính lượt, reset buffer không hoàn lượt, hết lượt chặn xác minh tiếp. Mặc định 18.446 lượt mỗi lần khởi động firmware; host chỉ được giảm cap. Còn session ID xác thực, persistence qua reset/mất nguồn và phân bổ composable epsilon; PUB04 vẫn PARTIAL.
-- **P1 chức năng đã khép kín trên board với dữ liệu mô phỏng cùng phiên:** buffer sau verification → NK/NT/MT cùng block → quyết định finite-key → PA nhiều pass. [EMIT không-split](reports/zc702_key_stream_20261026T153858Z/REPORT.md): 439 block, 1.213.835 bit đầu vào → 104.768 bit đầu ra, 103 pass, tail=0. [Split→ABORT](reports/zc702_key_stream_20261026T153016Z/REPORT.md): 512 block đã thêm tổng cộng, phát prefix 1.213.835 →104.768 bit, giữ đúng 19.355 bit đuôi rồi ABORT khi đuôi xấu đủ điều kiện. Đã replay độc lập request/log, đối chiếu NTT số nguyên, đọc lại tail và kiểm tra CRC toàn bộ buffer xóa.
-- **Đã đo DDR replay IR K=1/2/4:** [36 phép đo](reports/zc702_latency_20261026T155148Z/REPORT.md), ba lần/điều kiện. K=4 tăng khoảng 3,59× ở trễ reveal giả lập 1 ms và 3,74× ở 10 ms trên bốn vector lặp lại. Đây không phải thông lượng khóa bí mật, RTT mạng thực hoặc mẫu FER độc lập.
-- **STA trên route hiện có:** [sweep 50/55/60/70 MHz](build/zc702/timing_trials/existing_route_frequency_sweep.csv). 70 MHz cho WNS −3,069 ns; không đạt trên route này. Chỉ đổi constraint trong bộ nhớ, không route lại, không tăng clock board hoặc thay bitstream 50 MHz.
-- **FER độc lập đã đủ 10.000 trial tại một điểm:** [báo cáo và kiểm chứng raw](reports/zc702_fer_20261026T160934Z/REPORT.md), QBER BSC 3%, r23/NMS+GS: 9.998 SUCCESS, 2 DISCARD, 0 wrong codeword, không có hardware mismatch. FER=0,0002; Wilson hai phía 95% [0,00005485; 0,00072900]. Cận trên thấp hơn 10⁻³ tại điểm thử này; không suy ra toàn bộ QBER/code/policy. Phép đo không chạy tag/PA. [Receipt hoàn tất](reports/FER_LATEST_COMPLETE.json); COM3 đã được giải phóng.
-- Kế hoạch công bố và đầu việc được chuẩn hóa ở [35 work items](reports/zc702_work_items.csv), [46 điều kiện dự kiến](reports/publication_experiment_matrix.csv), [ngân sách verification/FER](reports/VERIFICATION_AND_FER_BUDGET.md). Điều kiện chưa chạy vẫn ghi PLANNED/TODO.
+- **Đã đo pha trên board, 27/10:** [36 ca UART/PS/PL](../../reports/zc702_profiling_20261027/REPORT.md), 288 snapshot và 1.908 dòng phase. Profiler dùng PMU Cortex-A9 và global timer, đối chiếu counter PL riêng cho IR; KEY/PA đều khớp. [PA lớn](../../reports/zc702_key_stream_20261027T020445Z/PROFILE_REPORT.md) đo 103 pass/1.213.835 →104.768 bit: PA calls 342,276 ms, finalize/wipe 42,179 ms. P06/PUB05 vẫn PARTIAL vì chưa đo arrival/crossover, pure RTL PA và multi-context production phases.
+- **Gate xác minh dùng chung đã chạy trên board, 27/10:** [42 kiểm tra và replay TX/RX](../../reports/zc702_verification_budget_20261027T014110Z/REPORT.md), op20/op60 cùng cap, tag sai tính lượt, reset buffer không hoàn lượt, hết lượt chặn xác minh tiếp. Mặc định 18.446 lượt mỗi lần khởi động firmware; host chỉ được giảm cap. Còn session ID xác thực, persistence qua reset/mất nguồn và phân bổ composable epsilon; PUB04 vẫn PARTIAL.
+- **P1 chức năng đã khép kín trên board với dữ liệu mô phỏng cùng phiên:** buffer sau verification → NK/NT/MT cùng block → quyết định finite-key → PA nhiều pass. [EMIT không-split](../../reports/zc702_key_stream_20261026T153858Z/REPORT.md): 439 block, 1.213.835 bit đầu vào → 104.768 bit đầu ra, 103 pass, tail=0. [Split→ABORT](../../reports/zc702_key_stream_20261026T153016Z/REPORT.md): 512 block đã thêm tổng cộng, phát prefix 1.213.835 →104.768 bit, giữ đúng 19.355 bit đuôi rồi ABORT khi đuôi xấu đủ điều kiện. Đã replay độc lập request/log, đối chiếu NTT số nguyên, đọc lại tail và kiểm tra CRC toàn bộ buffer xóa.
+- **Đã đo DDR replay IR K=1/2/4:** [36 phép đo](../../reports/zc702_latency_20261026T155148Z/REPORT.md), ba lần/điều kiện. K=4 tăng khoảng 3,59× ở trễ reveal giả lập 1 ms và 3,74× ở 10 ms trên bốn vector lặp lại. Đây không phải thông lượng khóa bí mật, RTT mạng thực hoặc mẫu FER độc lập.
+- **STA trên route hiện có:** [sweep 50/55/60/70 MHz](../../build/zc702/timing_trials/existing_route_frequency_sweep.csv). 70 MHz cho WNS −3,069 ns; không đạt trên route này. Chỉ đổi constraint trong bộ nhớ, không route lại, không tăng clock board hoặc thay bitstream 50 MHz.
+- **FER độc lập đã đủ 10.000 trial tại một điểm:** [báo cáo và kiểm chứng raw](../../reports/zc702_fer_20261026T160934Z/REPORT.md), QBER BSC 3%, r23/NMS+GS: 9.998 SUCCESS, 2 DISCARD, 0 wrong codeword, không có hardware mismatch. FER=0,0002; Wilson hai phía 95% [0,00005485; 0,00072900]. Cận trên thấp hơn 10⁻³ tại điểm thử này; không suy ra toàn bộ QBER/code/policy. Phép đo không chạy tag/PA. [Receipt hoàn tất](../../reports/FER_LATEST_COMPLETE.json); COM3 đã được giải phóng.
+- Kế hoạch công bố và đầu việc được chuẩn hóa ở [35 work items](../../reports/zc702_work_items.csv), [46 điều kiện dự kiến](../../reports/publication_experiment_matrix.csv), [ngân sách verification/FER](../../reports/VERIFICATION_AND_FER_BUDGET.md). Điều kiện chưa chạy vẫn ghi PLANNED/TODO.
 
 Các kết quả dưới đây là mốc nghiệm thu trước P1 mới; giữ để truy vết.
 
@@ -20,14 +22,14 @@ Các kết quả dưới đây là mốc nghiệm thu trước P1 mới; giữ �
 
 | Hạng mục | Kết quả thực tế | Bằng chứng |
 |---|---|---|
-| Toàn bộ CSV với NMS ×0,75 + GS | 84/84 lượt khớp tham chiếu; 31 sửa đúng, 53 discard | [Báo cáo CSV](build/zc702/uart_runs/20261026T123153Z/REPORT.md), [CSV gộp](reports/zc702_uart_20261026T123153Z/bao_cao_gop.csv) |
-| Bộ điều khiển trên ARM | Chạy hàm profile/plan/next_reveal/update trích từ driver tham chiếu; đối chiếu từng quyết định với mô hình | [Báo cáo chức năng](reports/zc702_functional_20261026T123225Z/REPORT.md) |
-| EFFICIENCY / THROUGHPUT / adaptive | 21 ca/profile; tổng 63 ca gồm 39 IR sửa đúng, 18 loại sớm và 6 decoder discard | [Tổng hợp profile](reports/zc702_functional_20261026T123225Z/tong_hop.csv) |
-| Trao đổi reveal theo kết quả phần cứng | PC Alice chỉ trả reveal sau phản hồi attempt; ARM quyết định số reveal dựa trên n_usc thực | [Chi tiết attempt](reports/zc702_functional_20261026T123225Z/tung_attempt.csv) |
-| IRQ lõi QKD | 71/71 attempt nhận đúng một IRQ, trạng thái SUCCESS/FAIL khớp; ISR mask nguồn | [Biên bản kiểm tra thô](reports/zc702_functional_20261026T123225Z/verified_evidence.json) |
-| IR → bỏ D → verification → PA | 39 KEY được đối chiếu; 38 đầu ra PA 1024 bit khớp tham chiếu; một tag cố ý sai bị từ chối, không phát PA cuối cùng | [Chi tiết phiên](reports/zc702_functional_20261026T123225Z/chi_tiet_phien.csv) |
-| WAIT / EMIT / ABORT / split | 8 quyết định trên ARM khớp mô hình; đầu vào là thống kê decoy mô phỏng độc lập | [Ca decoy mô phỏng](reports/zc702_functional_20261026T123225Z/decoy_mo_phong.csv) |
-| Bốn context trên board | Nạp cả bốn bank HOLD, cùng đưa vào hàng đợi; ba context sửa đúng và một discard, gắn đúng frame KEY với context | [Bốn context](reports/zc702_functional_20261026T123225Z/bon_context.csv) |
+| Toàn bộ CSV với NMS ×0,75 + GS | 84/84 lượt khớp tham chiếu; 31 sửa đúng, 53 discard | [Báo cáo CSV](../../build/zc702/uart_runs/20261026T123153Z/REPORT.md), [CSV gộp](../../reports/zc702_uart_20261026T123153Z/bao_cao_gop.csv) |
+| Bộ điều khiển trên ARM | Chạy hàm profile/plan/next_reveal/update trích từ driver tham chiếu; đối chiếu từng quyết định với mô hình | [Báo cáo chức năng](../../reports/zc702_functional_20261026T123225Z/REPORT.md) |
+| EFFICIENCY / THROUGHPUT / adaptive | 21 ca/profile; tổng 63 ca gồm 39 IR sửa đúng, 18 loại sớm và 6 decoder discard | [Tổng hợp profile](../../reports/zc702_functional_20261026T123225Z/tong_hop.csv) |
+| Trao đổi reveal theo kết quả phần cứng | PC Alice chỉ trả reveal sau phản hồi attempt; ARM quyết định số reveal dựa trên n_usc thực | [Chi tiết attempt](../../reports/zc702_functional_20261026T123225Z/tung_attempt.csv) |
+| IRQ lõi QKD | 71/71 attempt nhận đúng một IRQ, trạng thái SUCCESS/FAIL khớp; ISR mask nguồn | [Biên bản kiểm tra thô](../../reports/zc702_functional_20261026T123225Z/verified_evidence.json) |
+| IR → bỏ D → verification → PA | 39 KEY được đối chiếu; 38 đầu ra PA 1024 bit khớp tham chiếu; một tag cố ý sai bị từ chối, không phát PA cuối cùng | [Chi tiết phiên](../../reports/zc702_functional_20261026T123225Z/chi_tiet_phien.csv) |
+| WAIT / EMIT / ABORT / split | 8 quyết định trên ARM khớp mô hình; đầu vào là thống kê decoy mô phỏng độc lập | [Ca decoy mô phỏng](../../reports/zc702_functional_20261026T123225Z/decoy_mo_phong.csv) |
+| Bốn context trên board | Nạp cả bốn bank HOLD, cùng đưa vào hàng đợi; ba context sửa đúng và một discard, gắn đúng frame KEY với context | [Bốn context](../../reports/zc702_functional_20261026T123225Z/bon_context.csv) |
 
 Hai lượt CSV cũ dùng OMS + puncture ngẫu nhiên được giữ nguyên. Các báo cáo đối chiếu cũ là đánh giá tại thời điểm trước các phép thử mới; dùng bảng này và các receipt liên kết để xem trạng thái hiện tại.
 
@@ -41,7 +43,7 @@ Chạy từ thư mục gốc dự án:
 python .\syn\zc702\run_acceptance.py --port COM3
 ```
 
-Launcher lần lượt build ELF chung, tạo bộ NMS+GS từ toàn bộ CSV, chạy và xuất báo cáo CSV, rồi chạy các profile/IR→PA/IRQ/accumulator/bốn context và kiểm tra log thô. Mỗi bước phải có mã thoát 0; một bước lỗi thì dừng. Không chạy lại synthesis/implementation; các bước chạy tuần tự phù hợp máy RAM 8 GB. Launcher đã chạy trọn bảy bước và PASS tại [receipt 20261026T123115Z](build/zc702/acceptance_runs/20261026T123115Z/result.json). Bộ này không tự bao gồm các phép thử stream P1 và benchmark mới; dùng các lệnh tương ứng trong nhật ký. Luôn kiểm tra job hiện tại trước khi dùng COM3.
+Launcher lần lượt build ELF chung, tạo bộ NMS+GS từ toàn bộ CSV, chạy và xuất báo cáo CSV, rồi chạy các profile/IR→PA/IRQ/accumulator/bốn context và kiểm tra log thô. Mỗi bước phải có mã thoát 0; một bước lỗi thì dừng. Không chạy lại synthesis/implementation; các bước chạy tuần tự phù hợp máy RAM 8 GB. Launcher đã chạy trọn bảy bước và PASS tại [receipt 20261026T123115Z](../../build/zc702/acceptance_runs/20261026T123115Z/result.json). Bộ này không tự bao gồm các phép thử stream P1 và benchmark mới; dùng các lệnh tương ứng trong nhật ký. Luôn kiểm tra job hiện tại trước khi dùng COM3.
 
 Chạy từng phần khi cần chẩn đoán:
 
@@ -99,4 +101,4 @@ Các mục cần nguồn thực chỉ có thể nghiệm thu thực tế khi có
 
 ## 6. Cách đọc trạng thái nghiệm thu
 
-Không dùng tỷ lệ phần trăm “hoàn thành dự án” khi các mục có quy mô khác nhau. Mỗi mục cần có: trạng thái `PASS_FUNCTIONAL_BOARD`, `PASS_SYNTHETIC_METADATA`, `PARTIAL` hoặc `TODO`, bằng chứng, giới hạn và gate còn thiếu. Bảng máy đọc được nằm tại [reports/zc702_acceptance_status.csv](reports/zc702_acceptance_status.csv).
+Không dùng tỷ lệ phần trăm “hoàn thành dự án” khi các mục có quy mô khác nhau. Mỗi mục cần có: trạng thái `PASS_FUNCTIONAL_BOARD`, `PASS_SYNTHETIC_METADATA`, `PARTIAL` hoặc `TODO`, bằng chứng, giới hạn và gate còn thiếu. Bảng máy đọc được nằm tại [reports/zc702_acceptance_status.csv](../../reports/zc702_acceptance_status.csv).

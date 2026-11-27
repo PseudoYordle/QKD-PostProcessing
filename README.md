@@ -1,39 +1,68 @@
-# QKD PostProcessing trên Xilinx ZC702
+# Hậu xử lý QKD trên Xilinx ZC702
 
-Đích phần cứng: Zynq-7020 `xc7z020clg484-1`, ARM Cortex-A9 và PL 50 MHz. Datapath gồm IR LDPC, xác minh và privacy amplification. Bốn AXI DMA chạy Simple mode; firmware UART điều phối dữ liệu thử từ PC.
+Hậu xử lý phía Bob cho DV-QKD (BB84 decoy): sửa lỗi bằng QC-LDPC blind reconciliation, xác minh bằng tag 64 bit,
+gom khối theo độ dài khóa hữu hạn và privacy amplification bằng hash Hankel. Datapath chạy trong PL của Zynq-7020,
+điều khiển bằng ARM Cortex-A9 qua bốn AXI DMA.
 
-## Tài liệu cần đọc
+- Phần cứng: ZC702, `xc7z020clg484-1`, PL **50 MHz** (đã route và chạy trên board).
+- Lõi: LDPC n = 3072, ZC = 128, 4 mother code, layered NMS ×0.75, 4 ngữ cảnh khối dùng chung một decoder.
+- Dữ liệu thử: Alice, thống kê decoy và seed đều là **mô phỏng**. PASS chức năng không phải là khóa bí mật đã được chứng minh.
 
-- [Tiến độ và công việc còn lại](reports/TIEN_DO_TOAN_BO_DU_AN.md).
-- [Báo cáo hiện hành](reports/RECONCILIATION_CURRENT.json) và [QAS2 bảo vệ IR/verify/PA](reports/zc702_secure_app_20261027/REPORT.md).
-- [35 đầu việc](reports/zc702_work_items.csv), [claim và bằng chứng](reports/zc702_claim_evidence.csv), [catalog FER](reports/FER_CATALOG.md).
-- [Build hệ thống, baseline và kiểm thử board](syn/zc702/README.md).
-- [Tổng hợp IP riêng](HUONG_DAN_TONG_HOP_ZC702.md), [firmware và UART](firmware/zc702_uart/README.md), [giao thức QAS2](firmware/zc702_uart/AUTH_SESSION_PROTOCOL.md).
-- [Kế hoạch nghiệm thu](KE_HOACH_HOAN_THANH_MUC_TIEU_ZC702.md).
+## Trạng thái ngắn gọn
 
-## Kiến trúc, hướng phát triển và mô hình toán học
+35 đầu việc (`reports/zc702_work_items.csv`): **13 đạt** trong phạm vi đã thử, 20 một phần, 2 chưa làm. Tỉ lệ này là
+theo số đầu mục, không phải công sức hay mức an toàn. Chi tiết: [tiến độ](reports/TIEN_DO_TOAN_BO_DU_AN.md).
 
-- [Kiến trúc chi tiết lõi IR và PA](<Lõi IR Blind Reconciliation (Copy).md>): luồng dữ liệu, decoder/layer, bốn context, rate, finite-key, thanh ghi và hướng phát triển.
-- [Tổng hợp kiến trúc và định hướng nghiên cứu ZC702](TONG_HOP_KET_QUA_VA_KE_HOACH_ZC702.md).
-- [Kế hoạch tổng thể và hướng phát triển](KE_HOACH_TONG_THE_VA_HUONG_PHAT_TRIEN.md): các giai đoạn, đầu việc và tiêu chí nghiệm thu.
-- [Bốn mô hình toán học và thiết kế thí nghiệm](MO_HINH_TOAN_HOC_VA_KE_HOACH_THUC_NGHIEM.md): hàng đợi/lập lịch đa context, leakage và crossover, finite-key/first-EMIT, ngân sách xác minh.
-- Đặc tả triển khai: [resource/scheduling](reports/publication_plan_20261026/RESOURCE_MODEL_DERIVATION.md), [crossover](reports/publication_plan_20261026/CROSSOVER_MODEL_SPEC.md), [gate thực nghiệm](reports/publication_plan_20261026/EXPERIMENT_PLAN.md).
+| Nhóm | Đạt | Một phần | Chưa làm |
+|---|---:|---:|---:|
+| Chức năng trên board (F01–F12) | 12 | 0 | 0 |
+| Hoàn thiện hệ thống (P01–P08) | 1 | 7 | 0 |
+| Mô hình, thí nghiệm, bài báo (PUB01–PUB08) | 0 | 7 | 1 |
+| Hướng phát triển (R01–R07) | 0 | 6 | 1 |
 
-Các tài liệu gốc được khôi phục để giữ kiến trúc và lý do nghiên cứu. Số liệu lịch sử hoặc đề xuất trong đó cần đọc cùng trạng thái và raw proof hiện hành; không thay thế bảng nghiệm thu. [Biên bản khôi phục và SHA-256](reports/documents_restoration_20261031.json).
+## Kết quả đo trên board (tóm tắt)
 
-## Cấu trúc
+| Hạng mục | Kết quả | Phạm vi |
+|---|---|---|
+| FER decoder | q 1%: 0/10 000; q 2%: 4/10 000; q 3%: 2/10 000 khối bị bỏ; 0 hội tụ sai trong các cụm này | BSC tổng hợp, code cố định, không có tag/PA |
+| Che RTT bằng 4 ngữ cảnh | ×1.50 ở RTT 100 µs, ×3.25 ở 1 ms, ×3.40 ở 10 ms; mô hình lập lịch sai số trung bình 0.29% | DDR, chỉ IR, vector lặp lại |
+| Đóng góp từng tối ưu | Số lần thử 1.73 → 1.16, IR qua DDR 8.6 → 27.5 Mbit/s (OMS ngẫu nhiên → NMS + GS + ET/PP) | 1 000 cặp, q 3%, r23 |
+| Gom khối → PA | 439 khối, 1 213 835 → 104 768 bit; split và ABORT đúng | Nguồn mô phỏng, thời gian ảo |
+| Tài nguyên | 38 059 LUT (71.5%), 29 577 FF, 42 BRAM, 0 DSP; WNS +2.645 ns ở 50 MHz | Hệ thống đầy đủ |
+
+Toàn bộ số đo, phạm vi và các số **chưa** phải đo board: [docs/KET_QUA.md](docs/KET_QUA.md).
+
+## Tài liệu
+
+| Muốn biết | Đọc |
+|---|---|
+| Kiến trúc lõi IR/PA, ngữ cảnh, tích hợp Zynq | [docs/KIEN_TRUC.md](docs/KIEN_TRUC.md) |
+| Số đo, phạm vi, điểm cần lưu ý | [docs/KET_QUA.md](docs/KET_QUA.md) |
+| Build, nạp board, chạy kiểm thử | [docs/HUONG_DAN.md](docs/HUONG_DAN.md) |
+| Kế hoạch hiện hành (nguồn chính) | [Kế hoạch tổng thể](KE_HOACH_TONG_THE_VA_HUONG_PHAT_TRIEN.md), [mô hình toán và thực nghiệm](MO_HINH_TOAN_HOC_VA_KE_HOACH_THUC_NGHIEM.md) |
+| Tiến độ 35 đầu việc | [reports/TIEN_DO_TOAN_BO_DU_AN.md](reports/TIEN_DO_TOAN_BO_DU_AN.md), [claim và bằng chứng](reports/zc702_claim_evidence.csv) |
+| Chỉ mục báo cáo bằng chứng | [reports/README.md](reports/README.md) |
+| Quy tắc khi tiếp tục làm (người hoặc AI) | [GUIDE_BAN_GIAO_AI_TIEP_THEO.md](GUIDE_BAN_GIAO_AI_TIEP_THEO.md) |
+| Tài liệu cũ đã được tổng hợp lại | [docs/archive/](docs/archive/README.md) |
+
+## Cấu trúc repo
 
 | Thư mục | Nội dung |
 |---|---|
-| `rtl/` | Datapath LDPC/IR, PA, AXI và wrapper ZC702 |
-| `firmware/` | Driver và dịch vụ ARM/UART |
-| `model/`, `data/` | Mô hình tham chiếu, fixture và đầu vào nghiên cứu |
-| `tb/`, `sim/` | Testbench và cấu hình mô phỏng |
-| `syn/zc702/` | Build, runner và verifier ZC702 |
-| `build/zc702/` | Bitstream/XSA/ELF/BSP, checkpoint và log gốc |
-| `reports/`, `results/` | Tiến độ, bằng chứng và kết quả có phạm vi xác định |
-| `artifacts/review_zc702_20261026/` | Script và kết quả tổng hợp riêng IP bằng Vivado |
+| `rtl/` | Lõi LDPC/IR, PA, AXI, wrapper ZC702 |
+| `firmware/` | Driver ARM, dịch vụ UART, xác thực QAS2, gom khối |
+| `model/`, `data/` | Mô hình Python bit-exact, bộ sinh dữ liệu, fixture |
+| `tb/`, `sim/` | Testbench và script mô phỏng |
+| `syn/zc702/` | Build Vivado/Vitis, runner board, verifier |
+| `reports/`, `results/` | Báo cáo bằng chứng theo từng lượt chạy, kết quả mô hình |
+| `artifacts/` | Tổng hợp riêng IP bằng Vivado |
 
-Giữ nguyên baseline; mọi lượt thử firmware cần build và thư mục run riêng. Kiểm tra `RUNNING_JOBS.json` và `FOLLOWUP_JOBS.json` trước khi dùng COM3. Alice/decoy/seed hiện là fixture hoặc mô phỏng tùy phép thử; PASS chức năng không phải chứng nhận bảo mật QKD.
+`build/` (bitstream, XSA, ELF, log gốc) nằm trên máy chạy và không đưa vào git, nên nhiều đường dẫn bằng chứng trong
+báo cáo cần bản lưu cục bộ tương ứng.
 
-Repo Git chứa mã nguồn, fixture và báo cáo. Thư mục `build/` cùng đầu ra Vivado lớn được giữ tại máy và không đưa vào commit; các đường dẫn raw evidence trong báo cáo cần bản lưu cục bộ tương ứng. Trạng thái job và kết quả kiểm thử đã lưu là snapshot lịch sử, cần kiểm tra lại môi trường trước khi chạy board.
+## Lưu ý
+
+- Clone trên Windows cần bật đường dẫn dài: `git -c core.longpaths=true clone ...`.
+- Một số module mới (`ldpc_decoder_long.v`, `pa_ntt_top.v`) và vài báo cáo hướng phát triển mới ở mức khung hoặc mô
+  hình. Xem mục "Điểm cần lưu ý" trong [docs/KET_QUA.md](docs/KET_QUA.md) trước khi trích dẫn.
+- Lõi RTL dùng chung với bản Tang Mega 138K (Gowin): 7 file lõi giống hệt nhau.

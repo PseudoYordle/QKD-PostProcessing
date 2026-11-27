@@ -1,3 +1,5 @@
+> **Lưu trữ (25/11/2026).** Nội dung đã được tổng hợp vào `docs/KIEN_TRUC.md`. Giữ nguyên để truy vết; số liệu ở đây có thể đã cũ hoặc là mô hình, xem [docs/KET_QUA.md](../KET_QUA.md).
+
 > Cập nhật 26/10/2026: đã có kiểm thử chức năng trên ZC702 với Alice mô phỏng PC, gồm NMS+GS, điều khiển ARM, IR→xác minh→PA, IRQ QKD và bốn context. Xem [trạng thái nghiệm thu và các mục còn thiếu](KE_HOACH_HOAN_THANH_MUC_TIEU_ZC702.md). Các số Gowin/70 MHz/mô hình bên dưới được giữ theo bối cảnh tài liệu gốc, không phải số đo ZC702.
 
 Tang Mega 138K · GW5AST-138 · D:\\Tai_lieu\\LAB\\PostProcessing

@@ -1,9 +1,11 @@
+> **Lưu trữ (25/11/2026).** Nội dung đã được tổng hợp vào `docs/HUONG_DAN.md`. Giữ nguyên để truy vết; số liệu ở đây có thể đã cũ hoặc là mô hình, xem [docs/KET_QUA.md](../KET_QUA.md).
+
 # Tự tổng hợp QKD PostProcessing cho ZC702
 
 Đích: **XC7Z020-1CLG484C**, tên part trong Vivado: **xc7z020clg484-1**.
 Top IP: **qkd_pp_axi**. Tham số hiện tại: ZC = 128, SH_W = 7, CTX_W = 2 (4 ngữ cảnh).
 
-Đây là hướng dẫn kiểm tra riêng IP. Phần tích hợp ZC702 PS + DMA nằm tại [syn/zc702/README.md](syn/zc702/README.md); tổng hợp riêng IP thành công chưa chứng minh hệ thống chạy trên board.
+Đây là hướng dẫn kiểm tra riêng IP. Phần tích hợp ZC702 PS + DMA nằm tại [syn/zc702/README.md](../../syn/zc702/README.md); tổng hợp riêng IP thành công chưa chứng minh hệ thống chạy trên board.
 
 ## 1. Cách nhanh: chạy script đã chuẩn bị
 
@@ -107,17 +109,17 @@ Giữ nguyên độ trễ RAM của baseline: APP/C2V 2 chu kỳ, các RAM còn 
 
 ## 4. Tích hợp hệ thống và chạy kit
 
-**Trạng thái mới nhất:** đã chạy NMS+GS trên toàn bộ CSV và bổ sung bộ điều khiển ARM, IR→xác minh→PA, IRQ QKD, quyết định accumulator mô phỏng và phép thử bốn context. Xem [kế hoạch nghiệm thu toàn bộ mục tiêu](KE_HOACH_HOAN_THANH_MUC_TIEU_ZC702.md) và [báo cáo chức năng mới](reports/zc702_functional_20261026T123225Z/REPORT.md). Các kết quả CSV bên dưới là lịch sử các lượt trước.
+**Trạng thái mới nhất:** đã chạy NMS+GS trên toàn bộ CSV và bổ sung bộ điều khiển ARM, IR→xác minh→PA, IRQ QKD, quyết định accumulator mô phỏng và phép thử bốn context. Xem [kế hoạch nghiệm thu toàn bộ mục tiêu](KE_HOACH_HOAN_THANH_MUC_TIEU_ZC702.md) và [báo cáo chức năng mới](../../reports/zc702_functional_20261026T123225Z/REPORT.md). Các kết quả CSV bên dưới là lịch sử các lượt trước.
 
-Lượt chạy lại **toàn bộ dữ liệu BB84 gốc**: 100/100 dòng, đủ 49.505 vị trí bit Alice/Bob với cả bốn mã, không thêm lỗi nhân tạo. Ghép thành 21 block, chạy 84 lượt qua UART: 84 khớp tham chiếu, 31 sửa đúng và 53 discard. [Đối chiếu 100 dòng CSV](reports/zc702_uart_20261026T115803Z/doi_chieu_tung_dong_csv.csv), [chi tiết block](reports/zc702_uart_20261026T115803Z/chi_tiet_block.csv), [thống kê tổng hợp](reports/zc702_uart_20261026T115803Z/tong_hop.csv). Kết quả sửa lỗi là của block ghép, không phải kiểm thử độc lập từng dòng ngắn.
+Lượt chạy lại **toàn bộ dữ liệu BB84 gốc**: 100/100 dòng, đủ 49.505 vị trí bit Alice/Bob với cả bốn mã, không thêm lỗi nhân tạo. Ghép thành 21 block, chạy 84 lượt qua UART: 84 khớp tham chiếu, 31 sửa đúng và 53 discard. [Đối chiếu 100 dòng CSV](../../reports/zc702_uart_20261026T115803Z/doi_chieu_tung_dong_csv.csv), [chi tiết block](../../reports/zc702_uart_20261026T115803Z/chi_tiet_block.csv), [thống kê tổng hợp](../../reports/zc702_uart_20261026T115803Z/tong_hop.csv). Kết quả sửa lỗi là của block ghép, không phải kiểm thử độc lập từng dòng ngắn.
 
-**Đã bổ sung truyền dữ liệu qua UART:** firmware chung nhận bộ vector mới mà không build lại ELF theo dữ liệu. Lượt test CSV/QBER trên kit đạt **243/243 kết quả khớp tham chiếu** (có các trường hợp discard đúng dự kiến). Xem [hướng dẫn UART](firmware/zc702_uart/README.md) và [báo cáo CSV/QBER](build/zc702/uart_runs/20261026T114819Z/REPORT.md).
+**Đã bổ sung truyền dữ liệu qua UART:** firmware chung nhận bộ vector mới mà không build lại ELF theo dữ liệu. Lượt test CSV/QBER trên kit đạt **243/243 kết quả khớp tham chiếu** (có các trường hợp discard đúng dự kiến). Xem [hướng dẫn UART](../../firmware/zc702_uart/README.md) và [báo cáo CSV/QBER](../../build/zc702/uart_runs/20261026T114819Z/REPORT.md).
 
 **Đã hoàn tất và chạy PASS trên ZC702 thật ngày 2026-10-26:** PS7 + QKD + 4 AXI DMA ở 50 MHz, nạp qua JTAG, thu UART COM3/115200. Chín khối IR (gồm retry/discard theo vector) và một lượt PA 4096 bit đầu vào → 1024 bit đầu ra đều đạt kiểm tra vector chuẩn. Firmware kiểm tra từng word KEY/PA, trạng thái, số vòng lặp, ERRCNT và lỗi DMA. Phạm vi board test là context 0, polling; chưa xác nhận chạy đồng thời bốn context, IRQ, thông lượng hay độ bền dài hạn.
 
 Kết quả sau route của bản đã sửa reset: **38.059 LUT (71,54%), 29.577 FF (27,80%), 42 BRAM tile (30%), 0 DSP**; setup WNS **+2,645 ns**, hold WHS **+0,007 ns**. Cả hai đều không có tổng slack âm. Lỗi auxiliary reset giữ PL trong reset đã được sửa; bản lỗi được lưu riêng với tên `INVALID_AUX_RESET`, không dùng để nạp.
 
-Bằng chứng: [UART board thật](build/zc702/board_runs/20261026T113309Z/uart.log), [kết quả JSON](build/zc702/board_runs/20261026T113309Z/result.json), [manifest và SHA256 bit/XSA/ELF](build/zc702/bundle_manifest.json). Hướng dẫn build toàn hệ thống tại [syn/zc702/README.md](syn/zc702/README.md).
+Bằng chứng: [UART board thật](../../build/zc702/board_runs/20261026T113309Z/uart.log), [kết quả JSON](../../build/zc702/board_runs/20261026T113309Z/result.json), [manifest và SHA256 bit/XSA/ELF](../../build/zc702/bundle_manifest.json). Hướng dẫn build toàn hệ thống tại [syn/zc702/README.md](../../syn/zc702/README.md).
 
 Để chạy lại từ thư mục gốc dự án, bật kit, giữ kết nối JTAG/UART và đóng phần mềm khác đang mở COM3. Lệnh sau **reset và nạp lại board**, sau đó lưu log mới:
 

@@ -1,10 +1,12 @@
-> Khôi phục ngày 31/10/2026 từ bản gốc. Tài liệu giữ nội dung kiến trúc và đề xuất nghiên cứu lịch sử; các kết luận về mức hoàn thành, thông lượng hoặc bảo mật cần đối chiếu [mapping hiện hành](reports/RECONCILIATION_CURRENT.json) và [claim/evidence](reports/zc702_claim_evidence.csv). Số liệu nền tảng cũ và mô phỏng không phải số đo ZC702.
+> **Lưu trữ (25/11/2026).** Nội dung đã được tổng hợp vào `docs/KET_QUA.md`. Giữ nguyên để truy vết; số liệu ở đây có thể đã cũ hoặc là mô hình, xem [docs/KET_QUA.md](../KET_QUA.md).
+
+> Khôi phục ngày 31/10/2026 từ bản gốc. Tài liệu giữ nội dung kiến trúc và đề xuất nghiên cứu lịch sử; các kết luận về mức hoàn thành, thông lượng hoặc bảo mật cần đối chiếu [mapping hiện hành](../../reports/RECONCILIATION_CURRENT.json) và [claim/evidence](../../reports/zc702_claim_evidence.csv). Số liệu nền tảng cũ và mô phỏng không phải số đo ZC702.
 
 # BÁO CÁO TOÀN DIỆN HẬU XỬ LÝ DV-QKD TRÊN XILINX ZC702
 
-> **Ghi chú kiểm toán 26/10/2026:** một số nhận xét bên dưới vượt phạm vi receipt hiện có, gồm an toàn khóa, chuỗi accumulator→PA đã khép kín và số tăng tốc/tài nguyên mô hình được diễn đạt như kết quả ZC702. Giữ bản này để truy vết; dùng [nhật ký và ranh giới bằng chứng](reports/EXECUTION_TRACKER.md) cùng receipt của từng run khi kết luận. Bản sao trong bundle là snapshot lịch sử, không tự động phản ánh các thay đổi mới.
+> **Ghi chú kiểm toán 26/10/2026:** một số nhận xét bên dưới vượt phạm vi receipt hiện có, gồm an toàn khóa, chuỗi accumulator→PA đã khép kín và số tăng tốc/tài nguyên mô hình được diễn đạt như kết quả ZC702. Giữ bản này để truy vết; dùng [nhật ký và ranh giới bằng chứng](../../reports/EXECUTION_TRACKER.md) cùng receipt của từng run khi kết luận. Bản sao trong bundle là snapshot lịch sử, không tự động phản ánh các thay đổi mới.
 
-> **Cập nhật hướng đi 27/10/2026:** giữ ba trụ cột kiến trúc của bản này, triển khai theo bằng chứng board thực. Xem [đối chiếu từng đầu việc, số đo mới và thứ tự tiếp tục](reports/TIEN_DO_TOAN_BO_DU_AN.md). P1 coupled EMIT/split/ABORT và FER 10.000 trial tại q=3% đã có bằng chứng mới; các con số ×3,48, 5,81/8,67 Mbit/s, 470 kbit và các kết luận an toàn trong thân bản lịch sử dưới đây không tự thành kết quả ZC702.
+> **Cập nhật hướng đi 27/10/2026:** giữ ba trụ cột kiến trúc của bản này, triển khai theo bằng chứng board thực. Xem [đối chiếu từng đầu việc, số đo mới và thứ tự tiếp tục](../../reports/TIEN_DO_TOAN_BO_DU_AN.md). P1 coupled EMIT/split/ABORT và FER 10.000 trial tại q=3% đã có bằng chứng mới; các con số ×3,48, 5,81/8,67 Mbit/s, 470 kbit và các kết luận an toàn trong thân bản lịch sử dưới đây không tự thành kết quả ZC702.
 ## Tổng Hợp Kiến Trúc Hệ Thống, Kết Quả Thực Nghiệm Trên Kit, Báo Cáo Đo Đạc & Định Hướng Bài Báo Khoa Học
 
 > **Ngày cập nhật:** 26/10/2026  
@@ -129,7 +131,7 @@ Toàn bộ các thử nghiệm đều được tiến hành trên kit thật Xil
 - **Kiến trúc 4 Ngữ Cảnh:** Nạp đồng thời cả 4 bank HOLD; 3 context sửa đúng và 1 discard; gắn chính xác từng frame KEY nhận được từ DMA với Context ID tương ứng.
 
 ### 2.3. Tài Nguyên & Timing Thực Tế Sau Route Trên Xilinx XC7Z020
-Dữ liệu trích xuất trực tiếp từ báo cáo định thời sau route [timing_routed.rpt](build/zc702/timing_routed.rpt) và tài nguyên [utilization_routed.rpt](build/zc702/utilization_routed.rpt):
+Dữ liệu trích xuất trực tiếp từ báo cáo định thời sau route [timing_routed.rpt](../../build/zc702/timing_routed.rpt) và tài nguyên [utilization_routed.rpt](../../build/zc702/utilization_routed.rpt):
 
 | Loại Tài Nguyên Phần Cứng | Đã Sử Dụng | Khả Dụng Trên Chip | Tỷ Lệ Chiếm Dụng (%) | Nhận Xét Kiến Trúc |
 |---|---:|---:|---:|---|
@@ -247,12 +249,12 @@ Các tài liệu và báo cáo trong workspace hiện tại.
 
 | Tên Tệp Tin | Đường Dẫn Trong Dự Án | Mục Đích Sử Dụng |
 |---|---|---|
-| **Kế hoạch hành động 5 bước** | [02_NEXT_ACTIONS.md](KE_HOACH_TONG_THE_VA_HUONG_PHAT_TRIEN.md) | Chi tiết file cần sửa và tiêu chí nghiệm thu cho 5 bước ưu tiên |
-| **Kế hoạch bài báo chuyên sâu** | [plans/PUBLICATION_EXPERIMENT_PLAN.md](MO_HINH_TOAN_HOC_VA_KE_HOACH_THUC_NGHIEM.md) | 3 trụ cột, 4 mô hình toán, Ablation matrix, FER và venues |
-| **Bảng 35 đầu việc chuẩn hóa** | [plans/WORK_ITEMS.csv](reports/zc702_work_items.csv) | Bảng CSV mở bằng Excel (F01-F12, P01-P08, R01-R07, PUB01-PUB08) |
-| **Ma trận claim/evidence hiện hành** | [plans/CLAIM_EVIDENCE_MATRIX.csv](reports/zc702_claim_evidence.csv) | Đối chiếu luận điểm với bằng chứng thực tế và câu chữ được viết |
-| **Báo cáo chức năng ARM ZC702** | [reports/zc702_functional_20261026T123225Z/REPORT.md](reports/zc702_functional_20261026T123225Z/REPORT.md) | Biên bản nghiệm thu 63 ca ARM + 71 IRQ + PA + Accumulator |
-| **Báo cáo CSV gộp NMS+GS** | [reports/zc702_uart_20261026T123153Z/bao_cao_gop.csv](reports/zc702_uart_20261026T123153Z/bao_cao_gop.csv) | Bảng dữ liệu chi tiết 84 lượt chạy CSV trên board |
-| **Báo cáo Timing sau route** | [build/zc702/timing_routed.rpt](build/zc702/timing_routed.rpt) | Báo cáo định thời WNS = +2,645 ns ở 50 MHz (FCLK0) |
-| **Báo cáo Tài nguyên sau route** | [build/zc702/utilization_routed.rpt](build/zc702/utilization_routed.rpt) | Báo cáo tài nguyên thực tế 38.059 LUTs (71,5%) và 42 BRAMs (30%) |
-| **Biên bản khôi phục tài liệu** | [SOURCE_MAP.csv](reports/documents_restoration_20261031.json) | Nguồn khôi phục, SHA-256 và phạm vi chỉnh đường dẫn |
+| **Kế hoạch hành động 5 bước** | [02_NEXT_ACTIONS.md](../../KE_HOACH_TONG_THE_VA_HUONG_PHAT_TRIEN.md) | Chi tiết file cần sửa và tiêu chí nghiệm thu cho 5 bước ưu tiên |
+| **Kế hoạch bài báo chuyên sâu** | [plans/PUBLICATION_EXPERIMENT_PLAN.md](../../MO_HINH_TOAN_HOC_VA_KE_HOACH_THUC_NGHIEM.md) | 3 trụ cột, 4 mô hình toán, Ablation matrix, FER và venues |
+| **Bảng 35 đầu việc chuẩn hóa** | [plans/WORK_ITEMS.csv](../../reports/zc702_work_items.csv) | Bảng CSV mở bằng Excel (F01-F12, P01-P08, R01-R07, PUB01-PUB08) |
+| **Ma trận claim/evidence hiện hành** | [plans/CLAIM_EVIDENCE_MATRIX.csv](../../reports/zc702_claim_evidence.csv) | Đối chiếu luận điểm với bằng chứng thực tế và câu chữ được viết |
+| **Báo cáo chức năng ARM ZC702** | [reports/zc702_functional_20261026T123225Z/REPORT.md](../../reports/zc702_functional_20261026T123225Z/REPORT.md) | Biên bản nghiệm thu 63 ca ARM + 71 IRQ + PA + Accumulator |
+| **Báo cáo CSV gộp NMS+GS** | [reports/zc702_uart_20261026T123153Z/bao_cao_gop.csv](../../reports/zc702_uart_20261026T123153Z/bao_cao_gop.csv) | Bảng dữ liệu chi tiết 84 lượt chạy CSV trên board |
+| **Báo cáo Timing sau route** | [build/zc702/timing_routed.rpt](../../build/zc702/timing_routed.rpt) | Báo cáo định thời WNS = +2,645 ns ở 50 MHz (FCLK0) |
+| **Báo cáo Tài nguyên sau route** | [build/zc702/utilization_routed.rpt](../../build/zc702/utilization_routed.rpt) | Báo cáo tài nguyên thực tế 38.059 LUTs (71,5%) và 42 BRAMs (30%) |
+| **Biên bản khôi phục tài liệu** | [SOURCE_MAP.csv](../../reports/documents_restoration_20261031.json) | Nguồn khôi phục, SHA-256 và phạm vi chỉnh đường dẫn |

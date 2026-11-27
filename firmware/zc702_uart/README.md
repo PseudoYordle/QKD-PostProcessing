@@ -57,7 +57,7 @@ FER runner đã tự chạy verifier khi hoàn tất. Nếu run dừng giữa ch
 
 ## Cập nhật: nghiệm thu chức năng theo tài liệu IR Blind Reconciliation
 
-Đã bổ sung vòng tương tác trực tuyến: ARM chọn profile/code/r0/reveal; PC mô phỏng Alice; KEY từ DMA được bỏ D rồi dùng lõi PA FPGA để kiểm tra tag và tạo hash. Đã chạy 63 ca profile, 71 IRQ lõi QKD, 38 PA khớp, một tag sai bị từ chối, 8 quyết định decoy mô phỏng và phép thử bốn context. Xem [kế hoạch và các gate còn thiếu](../../KE_HOACH_HOAN_THANH_MUC_TIEU_ZC702.md), [báo cáo lượt kết hợp](../../reports/zc702_functional_20261026T123225Z/REPORT.md).
+Đã bổ sung vòng tương tác trực tuyến: ARM chọn profile/code/r0/reveal; PC mô phỏng Alice; KEY từ DMA được bỏ D rồi dùng lõi PA FPGA để kiểm tra tag và tạo hash. Đã chạy 63 ca profile, 71 IRQ lõi QKD, 38 PA khớp, một tag sai bị từ chối, 8 quyết định decoy mô phỏng và phép thử bốn context. Xem [kế hoạch và các gate còn thiếu](../../docs/archive/KE_HOACH_HOAN_THANH_MUC_TIEU_ZC702.md), [báo cáo lượt kết hợp](../../reports/zc702_functional_20261026T123225Z/REPORT.md).
 
 ```powershell
 python .\syn\zc702\run_acceptance.py --port COM3
